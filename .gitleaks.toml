@@ -1,0 +1,20 @@
+# gitleaks config — chainwatch
+# Falsos positivos conhecidos. As chaves do anvil/Foundry são contas de
+# desenvolvimento PÚBLICAS, documentadas e idênticas em qualquer máquina —
+# nunca são segredos. Fixtures de teste e exemplos no README também não.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Chaves públicas do anvil/Foundry, fixtures de teste e exemplos de documentação"
+regexes = [
+  # anvil dev accounts #0, #1, #2 (chaves públicas conhecidas)
+  '''ac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80''',
+  '''59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d''',
+  '''5de4111afa1a4b94908f83103eb1f1706367c2e68ca870fc3fb9a804cdab365a''',
+]
+paths = [
+  '''.*_test\.go$''',
+  '''scripts/demo\.sh$''',
+  '''README\.md$''',
+]
